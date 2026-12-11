@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "EventSphere API (No Login / Person Switcher)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "userId", "value": "10000000-0000-4000-8000-000000000001" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Get Personas",
+      "request": { "method": "GET", "url": "{{baseUrl}}/users/personas" }
+    },
+    {
+      "name": "Create Person",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Riya Verma\",\n  \"email\": \"riya@eventsphere.local\",\n  \"role\": \"student\",\n  \"department\": \"CSE\",\n  \"year_of_study\": 2\n}" },
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "Explore Events",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "x-user-id", "value": "{{userId}}" }],
+        "url": "{{baseUrl}}/events"
+      }
+    },
+    {
+      "name": "Process Checkout",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-user-id", "value": "{{userId}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"50000000-0000-4000-8000-000000000001\",\n  \"items\": [{ \"ticket_type_id\": \"60000000-0000-4000-8000-000000000002\", \"quantity\": 1 }],\n  \"promo_code\": \"FEST10\",\n  \"answers\": []\n}"
+        },
+        "url": "{{baseUrl}}/checkout"
+      }
+    },
+    {
+      "name": "Scan Check-In",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-user-id", "value": "{{userId}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pass_code\": \"ES-4K7Q9X\",\n  \"event_id\": \"50000000-0000-4000-8000-000000000001\"\n}"
+        },
+        "url": "{{baseUrl}}/checkins"
+      }
+    },
+    {
+      "name": "Insights Overview (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "x-user-id", "value": "{{userId}}" }],
+        "url": "{{baseUrl}}/insights/overview"
+      }
+    }
+  ]
+}
