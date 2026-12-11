@@ -5,6 +5,8 @@ import api from '../../api/client';
 import MainLayout from '../../layouts/MainLayout';
 import StatCard from '../../components/StatCard';
 import LoadingSkeleton from '../../components/LoadingSkeleton';
+import QuickActionCard from '../../components/QuickActionCard';
+import ProgressBar from '../../components/ProgressBar';
 import { formatCurrency } from '../../utils/format';
 
 export default function AdminDashboard() {
@@ -55,6 +57,12 @@ export default function AdminDashboard() {
               <StatCard title="Checked In" value={overview?.total_checked_in ?? 0} icon={CheckCircle} />
             </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <QuickActionCard title="Create Event" description="Launch a new campus event & tickets" to="/admin/events/new" icon={CalendarDays} />
+              <QuickActionCard title="Manage Orders" description="Mark offline payments or issue refunds" to="/admin/orders" icon={IndianRupee} />
+              <QuickActionCard title="View Insights" description="Revenue, turnout, and promo analytics" to="/admin/insights" icon={Ticket} />
+            </div>
+
             <div className="bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-semibold">Top Events by Revenue & Bookings</h3>
@@ -64,14 +72,17 @@ export default function AdminDashboard() {
               </div>
               <div className="divide-y divide-[#E2E8F0] dark:divide-[#334155]">
                 {sales.slice(0, 6).map((ev) => (
-                  <div key={ev.event_id} className="py-3 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <p className="text-sm font-medium">{ev.title}</p>
-                      <p className="text-xs text-[#64748B]">
-                        {ev.booked_count}/{ev.capacity} seats ({ev.fill_percentage}% full) • {ev.order_count} orders
-                      </p>
+                  <div key={ev.event_id} className="py-3 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-medium">{ev.title}</p>
+                        <p className="text-xs text-[#64748B]">
+                          {ev.booked_count}/{ev.capacity} seats • {ev.order_count} orders
+                        </p>
+                      </div>
+                      <span className="text-sm font-semibold">{formatCurrency(ev.revenue)}</span>
                     </div>
-                    <span className="text-sm font-semibold">{formatCurrency(ev.revenue)}</span>
+                    <ProgressBar value={ev.booked_count} max={ev.capacity} />
                   </div>
                 ))}
               </div>

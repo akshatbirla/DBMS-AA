@@ -1,7 +1,9 @@
-import { Calendar, MapPin, Users } from 'lucide-react';
+import { Calendar, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { formatCurrency, formatDate } from '../utils/format';
 import StatusBadge from './StatusBadge';
+import VenueBadge from './VenueBadge';
+import ProgressBar from './ProgressBar';
 
 export default function EventCard({ event }) {
   const minPrice = event.min_price !== null && event.min_price !== undefined ? Number(event.min_price) : 0;
@@ -35,21 +37,19 @@ export default function EventCard({ event }) {
           {event.title}
         </h3>
 
-        <div className="mt-3 space-y-1.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
-          <div className="flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 shrink-0" />
-            <span>{formatDate(event.first_start)}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">{event.venue_name}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 shrink-0" />
-            <span>
-              {event.free_seats} of {event.capacity} seats left
+        <div className="mt-3 space-y-2 text-xs text-[#64748B] dark:text-[#94A3B8]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 shrink-0" />
+              {formatDate(event.first_start)}
             </span>
+            <VenueBadge isOnline={event.is_online} name={event.venue_name} />
           </div>
+          <ProgressBar
+            value={event.booked_count || 0}
+            max={event.capacity || 1}
+            label={`${event.free_seats} of ${event.capacity} seats left`}
+          />
         </div>
       </div>
     </Link>

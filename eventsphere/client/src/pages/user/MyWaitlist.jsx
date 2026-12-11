@@ -7,7 +7,7 @@ import StatusBadge from '../../components/StatusBadge';
 import EmptyState from '../../components/EmptyState';
 import LoadingSkeleton from '../../components/LoadingSkeleton';
 import Breadcrumb from '../../components/Breadcrumb';
-import { formatCurrency, formatDateTime } from '../../utils/format';
+import WaitlistCard from '../../components/WaitlistCard';
 
 export default function MyWaitlist() {
   const { currentPerson, refreshAlertsCount } = usePerson();
@@ -61,42 +61,7 @@ export default function MyWaitlist() {
         ) : (
           <div className="space-y-3">
             {entries.map((w) => (
-              <div
-                key={w.id}
-                className="bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl p-5 flex flex-wrap items-center justify-between gap-4"
-              >
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <StatusBadge value={w.state} />
-                    <span className="text-xs text-[#64748B]">{formatDateTime(w.created_at)}</span>
-                  </div>
-                  <h3 className="text-base font-semibold">{w.event_title}</h3>
-                  <p className="text-xs text-[#64748B]">
-                    {w.ticket_name} ({formatCurrency(w.ticket_price)}) × {w.quantity}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  {w.state === 'offered' && (
-                    <button
-                      type="button"
-                      onClick={() => handleAccept(w.id)}
-                      className="px-4 py-2 text-xs font-medium rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white"
-                    >
-                      Accept Offer
-                    </button>
-                  )}
-                  {['waiting', 'offered'].includes(w.state) && (
-                    <button
-                      type="button"
-                      onClick={() => handleLeave(w.id)}
-                      className="px-3 py-2 text-xs font-medium rounded-lg border border-[#E2E8F0] dark:border-[#334155]"
-                    >
-                      Leave
-                    </button>
-                  )}
-                </div>
-              </div>
+              <WaitlistCard key={w.id} entry={w} onAccept={handleAccept} onLeave={handleLeave} />
             ))}
           </div>
         )}

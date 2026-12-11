@@ -2,7 +2,7 @@
 -- Database: eventsphere_db
 -- 21 core tables + 1 utility table (settings)
 
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+-- Note: gen_random_uuid() is built-in in PostgreSQL 13+ (no pgcrypto extension needed)
 
 -- 1. users (No password column by design - demo person switcher)
 CREATE TABLE IF NOT EXISTS users (

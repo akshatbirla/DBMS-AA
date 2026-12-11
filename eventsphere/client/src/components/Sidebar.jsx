@@ -16,6 +16,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import AppLogo from './AppLogo';
 import { usePerson } from '../context/PersonContext';
 
 const MENU_BY_ROLE = {
@@ -64,13 +65,8 @@ export default function Sidebar({ open, onClose }) {
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-16 px-5 flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#334155]">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#4F46E5] text-white flex items-center justify-center font-bold text-sm">
-              ES
-            </div>
-            <span className="font-semibold text-base text-[#0F172A] dark:text-[#F1F5F9]">{appName}</span>
-          </div>
+        <div className="h-16 px-4 flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#334155]">
+          <AppLogo appName={appName} />
           <button
             type="button"
             onClick={onClose}

@@ -7,6 +7,9 @@ import LoadingSkeleton from '../../components/LoadingSkeleton';
 import EmptyState from '../../components/EmptyState';
 import Pagination from '../../components/Pagination';
 import Breadcrumb from '../../components/Breadcrumb';
+import CategoryPills from '../../components/CategoryPills';
+import SearchBar from '../../components/SearchBar';
+import FilterDropdown from '../../components/FilterDropdown';
 
 export default function ExploreEvents() {
   const [events, setEvents] = useState([]);
@@ -52,49 +55,37 @@ export default function ExploreEvents() {
           </p>
         </div>
 
+        <CategoryPills
+          categories={categories}
+          selected={category}
+          onSelect={(val) => {
+            setCategory(val);
+            setPage(1);
+          }}
+        />
+
         <div className="bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl p-4 flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(1);
-              }}
-              placeholder="Search events or venues..."
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A]"
-            />
-          </div>
-
-          <select
-            value={category}
-            onChange={(e) => {
-              setCategory(e.target.value);
+          <SearchBar
+            value={search}
+            onChange={(val) => {
+              setSearch(val);
               setPage(1);
             }}
-            className="px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A]"
-          >
-            <option value="">All Categories</option>
-            {categories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+            placeholder="Search events or venues..."
+          />
 
-          <select
+          <FilterDropdown
             value={price}
-            onChange={(e) => {
-              setPrice(e.target.value);
+            onChange={(val) => {
+              setPrice(val);
               setPage(1);
             }}
-            className="px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A]"
-          >
-            <option value="">Any Price</option>
-            <option value="free">Free Only</option>
-            <option value="paid">Paid Only</option>
-          </select>
+            placeholder="Any Price"
+            options={[
+              { value: 'free', label: 'Free Only' },
+              { value: 'paid', label: 'Paid Only' },
+            ]}
+          />
 
           <select
             value={sort}

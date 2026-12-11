@@ -9,6 +9,10 @@ import StatusBadge from '../../components/StatusBadge';
 import LoadingSkeleton from '../../components/LoadingSkeleton';
 import TicketPanel from '../../components/TicketPanel';
 import CheckoutModal from '../../components/CheckoutModal';
+import DateTimeline from '../../components/DateTimeline';
+import OrganizerCard from '../../components/OrganizerCard';
+import VenueBadge from '../../components/VenueBadge';
+import ProgressBar from '../../components/ProgressBar';
 import { formatDateTime } from '../../utils/format';
 
 export default function EventDetails() {
@@ -121,26 +125,7 @@ export default function EventDetails() {
               </div>
             </div>
 
-            {event.dates?.length > 0 && (
-              <div className="bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl p-6 space-y-3">
-                <h3 className="text-base font-semibold flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-[#4F46E5]" /> Event Dates
-                </h3>
-                <div className="space-y-2">
-                  {event.dates.map((d, i) => (
-                    <div
-                      key={d.id}
-                      className="flex flex-wrap items-center justify-between text-sm p-3 rounded-lg bg-[#F8FAFC] dark:bg-[#0F172A]"
-                    >
-                      <span className="font-medium">Session {i + 1}</span>
-                      <span className="text-xs text-[#64748B]">
-                        {formatDateTime(d.starts_at)} — {formatDateTime(d.ends_at)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            <DateTimeline dates={event.dates} />
 
             {(event.lineup || event.schedule) && (
               <div className="bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl p-6 space-y-4">
@@ -159,23 +144,12 @@ export default function EventDetails() {
               </div>
             )}
 
-            <div className="bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl p-5 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-[#4F46E5] flex items-center justify-center">
-                  <Globe className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs text-[#64748B]">Organized by</p>
-                  <p className="text-sm font-semibold">{event.organizer_name}</p>
-                </div>
-              </div>
-              <Link
-                to={`/organizers/${event.organizer_slug}`}
-                className="px-3.5 py-2 text-xs font-medium rounded-lg border border-[#E2E8F0] dark:border-[#334155] hover:bg-slate-50 dark:hover:bg-slate-800"
-              >
-                View Organizer
-              </Link>
-            </div>
+            <OrganizerCard
+              name={event.organizer_name}
+              slug={event.organizer_slug}
+              bio={event.organizer_bio}
+              logo={event.organizer_logo}
+            />
           </div>
 
           <div>
